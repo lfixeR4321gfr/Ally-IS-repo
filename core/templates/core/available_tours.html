@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Available Tours</title>
+</head>
+<body>
+
+<h2>Available Tours</h2>
+
+{% if tours %}
+    {% for tour in tours %}
+        <div style="border:1px solid #ccc; padding:10px; margin:10px;">
+            <h3>{{ tour.name }}</h3>
+            <p>{{ tour.description }}</p>
+            <p>Price: {{ tour.price }}</p>
+            <p>Slots Available: {{ tour.available_slots }}</p>
+
+            <!-- LINK MOJA SAHIHI TU -->
+            <a href="{% url 'book_tour' tour.id %}">
+                <button>Book Tour</button>
+            </a>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>No tours available at the moment.</p>
+{% endif %}
+
+</body>
+</html>
