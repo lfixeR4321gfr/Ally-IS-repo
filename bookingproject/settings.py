@@ -108,10 +108,10 @@ import os
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': os.getenv('postgres'),
-        'USER': os.getenv('postgres'),
-        'PASSWORD': os.getenv('4321'),
-        'HOST': os.getenv('localhost'),
+        'NAME': 'bookingproject',
+        'USER': 'postgres',
+        'PASSWORD': '4321',
+        'HOST': 'localhost',
         'PORT': '5432',
     }
 }
