@@ -1,0 +1,12 @@
+asgirefx
+dj-database-urlx
+Djangox
+django-cors-headersx
+djangorestframeworkx
+gunicornx
+packagingx
+pillowx
+psycopg2-binaryx
+sqlparsex
+tzdata
+whitenoise

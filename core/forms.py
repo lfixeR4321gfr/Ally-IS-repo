@@ -1,3 +1,4 @@
+"""Forms for the core application."""
 from django import forms
 from django.contrib.auth.models import User
 from .models import Booking
@@ -9,7 +10,6 @@ class UserRegisterForm(forms.ModelForm):
     first_name = forms.CharField(max_length=50)
     last_name = forms.CharField(max_length=50)
     email = forms.EmailField()
-    nationality = forms.CharField(max_length=50)
 
     password1 = forms.CharField(widget=forms.PasswordInput)
     password2 = forms.CharField(widget=forms.PasswordInput)
@@ -28,9 +28,15 @@ class UserRegisterForm(forms.ModelForm):
 # Booking Form
 # -----------------------------
 class BookingForm(forms.ModelForm):
+    travel_date = forms.DateField(
+        widget=forms.DateInput(attrs={'type': 'date', 'class': 'form-control'}),
+        required=False,
+        help_text="Select the date you want to travel"
+    )
+    
     class Meta:
         model = Booking
-        fields = ['client_name', 'phone_number', 'email', 'number_of_people']
+        fields = ['client_name', 'phone_number', 'email', 'number_of_people', 'travel_date']
 
     # optional: customize widgets
     def __init__(self, *args, **kwargs):

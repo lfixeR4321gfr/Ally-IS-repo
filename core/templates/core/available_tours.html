@@ -5,11 +5,11 @@
 </head>
 <body>
 
-<h2>Available Tours</h2>
+<h2 style="color:green;">Available Tours</h2>
 
 {% if tours %}
     {% for tour in tours %}
-        <div style="border:1px solid #ccc; padding:10px; margin:10px;">
+        <div style="border:1px solid #31106e; padding:10px; margin:10px;">
             <h3>{{ tour.name }}</h3>
             <p>{{ tour.description }}</p>
             <p>Price: {{ tour.price }}</p>
@@ -17,12 +17,13 @@
 
             <!-- LINK MOJA SAHIHI TU -->
             <a href="{% url 'book_tour' tour.id %}">
-                <button>Book Tour</button>
+                <button style="color:green">Book Tour</button>
+                <a href="{% url 'home'%}">/ OR -Back home--</a>
             </a>
         </div>
     {% endfor %}
 {% else %}
-    <p>No tours available at the moment.</p>
+    <p>Sorry no tours available at this moment.</p>
 {% endif %}
 
 </body>

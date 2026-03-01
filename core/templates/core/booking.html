@@ -12,12 +12,15 @@
 <form method="post">
     {% csrf_token %}
     {{ form.as_p }}
-    <button type="submit">Confirm Booking</button>
+    
+    <button type="submit">Confirm Booking</button>  
+    <a href="{% url 'available_tours' %}">⬅ Back to Tours</a>
+    
 </form>
 
 <br>
 
-<a href="{% url 'available_tours' %}">⬅ Back to Tours</a>
+<a href="{% url 'home' %}">⬅ Home</a>
 
 </body>
 </html>

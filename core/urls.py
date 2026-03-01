@@ -1,14 +1,16 @@
+"""URL configuration for the core application - API endpoints."""
 from django.urls import path
 from . import views
 
 urlpatterns = [
-    path('', views.home, name='home'),
-    path('tours/', views.available_tours, name='available_tours'),
-    path('login/', views.login_view, name='login'),
-    path('logout/', views.logout_view, name='logout'),
-    path('register/', views.register_view, name='register'),
-
-    #path('book/<int:tour_id>/', views.booking_view, name='booking'),
-     path('book/<int:tour_id>/', views.book_tour, name='book_tour'),
-     path('dashboard/', views.dashboard, name='dashboard'),
+    path('register/', views.api_register, name='api_register'),
+    path('login/', views.api_login, name='api_login'),
+    path('tours/', views.api_tours, name='api_tours'),
+    path('bookings/', views.api_bookings, name='api_bookings'),
+    path('my-bookings/', views.api_my_bookings, name='api_my_bookings'),
+    
+    # Admin endpoints
+    path('admin/tours/', views.api_admin_tours, name='api_admin_tours'),
+    path('admin/tours/<int:tour_id>/', views.api_admin_tour_detail, name='api_admin_tour_detail'),
+    path('admin/bookings/', views.api_admin_bookings, name='api_admin_bookings'),
 ]

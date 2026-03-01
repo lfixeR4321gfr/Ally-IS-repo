@@ -51,7 +51,7 @@
 <body>
 
 <div class="login-box">
-    <h2>Client Login</h2>
+    <h2 style="color:green;">Client Login</h2>
 
     {% if messages %}
         {% for message in messages %}
@@ -71,7 +71,8 @@
 
     <div class="register-link">
         <p>You haven't account?
-            <a href="{% url 'register' %}">Register</a>
+            <a href="{% url 'register' %}">Register 0R</a>
+             <a href="{% url 'home' %}"> back home</a>
         </p>
     </div>
 </div>

@@ -7,7 +7,7 @@ class ClientProfile(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE)
     first_name = models.CharField(max_length=100, blank=True)
     last_name = models.CharField(max_length=100, blank=True)
-    nationality = models.CharField(max_length=100, blank=True)
+    #nationality = models.CharField(max_length=100, blank=True)
     phone_number = models.CharField(max_length=20, blank=True)
     email = models.EmailField(blank=True)
 
@@ -28,34 +28,21 @@ class Tour(models.Model):
         return self.name
 
 
-
-"""
-class Booking(models.Model):
-    client = models.ForeignKey(User, on_delete=models.CASCADE)
-    tour = models.ForeignKey(Tour, on_delete=models.CASCADE)
-    number_of_people = models.PositiveIntegerField()
-    created_at = models.DateTimeField(auto_now_add=True)
-
-    def __str__(self):
-        return f"{self.client} - {self.tour}"
-
-"""
 # Booking model
 class Booking(models.Model):
     client = models.ForeignKey(User, on_delete=models.CASCADE)
     tour = models.ForeignKey(Tour, on_delete=models.CASCADE)
     number_of_people = models.PositiveIntegerField(default=1)
-    #created_at  = models.DateTimeField(auto_now_add=True)
-
-    
 
     # Extra fields for storing client info at booking time
     client_name = models.CharField(max_length=100, blank=True)
     phone_number = models.CharField(max_length=20, blank=True)
     email = models.EmailField(blank=True)
+    
+    # Date when the client wants to travel
+    travel_date = models.DateField(null=True, blank=True)
+    # Date and time when the booking was made (auto-recorded)
+    booking_date = models.DateTimeField(default=timezone.now)
 
     def __str__(self):
         return f"{self.client.username} - {self.tour.name}"
-
-
-
